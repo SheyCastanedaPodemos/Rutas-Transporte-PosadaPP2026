@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas de transporte · Posada Podemos 2026</title>
+<meta name="claude:search" content="Consulta de rutas, puntos de partida y pasajeros para la Posada Podemos 2026: elige tu centro comunitario para ver tu ruta, tu punto de partida y la ubicación, y consulta el listado de socios de cada autobús. Incluye aviso de puntualidad y aviso sobre el regreso. Estilo oscuro verde olivo con acentos dorados y verde lima, con los logos de la Posada y de Podemos Progresar.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#4a5222; --bg2:#262b13;
+    --lime:#c8e34a; --lime2:#e4f27a; --gold:#e7c35a;
+    --ink:#ffffff; --muted:#d8dcc0;
+    --card:rgba(20,24,10,.55); --line:rgba(200,227,74,.28);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);
+    font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(231,195,90,.55) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 30% 22%, rgba(231,195,90,.5) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 70% 6%, rgba(231,195,90,.6) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 88% 30%, rgba(231,195,90,.45) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 55% 45%, rgba(231,195,90,.35) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 20% 70%, rgba(231,195,90,.4) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 92% 80%, rgba(231,195,90,.5) 0 1.5px, transparent 2px),
+      linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+    background-attachment:fixed;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .hero{padding:22px 24px 6px}
+  .hero-in{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .hero img.posada{height:118px;width:auto;display:block}
+  .hero img.podemos{height:64px;width:auto;display:block}
+  main{max-width:1000px;margin:0 auto;padding:12px 24px 40px}
+  h1.titulo{margin:14px 0 18px;font-size:44px;font-weight:800;line-height:1.1;color:#fff;letter-spacing:.005em;text-shadow:0 0 18px rgba(200,227,74,.35)}
+  .aviso{
+    background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lime);
+    border-radius:14px;padding:18px 20px;margin:0 0 18px;
+  }
+  .aviso h2{margin:0 0 6px;font-size:18px;color:var(--lime2);letter-spacing:.02em}
+  .aviso p{margin:0;font-size:15px;color:var(--ink);line-height:1.5}
+  .selector label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+  .selector select{
+    width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;
+    border:1px solid var(--line);background:rgba(10,12,5,.55);color:#fff;outline:none
+  }
+  .selector select:focus{border-color:var(--lime)}
+  .selector select option{background:#1d2310;color:#fff}
+  .mi{display:none;background:rgba(200,227,74,.12);border:2px solid var(--lime);border-radius:16px;padding:18px 20px;margin:0 0 18px}
+  .mi.show{display:block}
+  .mi .etiqueta{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .mi .ruta-grande{font-size:30px;font-weight:800;color:#fff;margin:2px 0 10px}
+  .mi .pp{font-size:16px;color:#fff;margin:0 0 4px}
+  .mi .pp b{color:var(--lime2)}
+  .mi .seq{margin:12px 0 0;padding:0;list-style:none;border-top:1px dashed var(--line)}
+  .mi .seq li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .mi .seq li.actual{color:var(--lime2);font-weight:800}
+  .mi .seq li span:last-child{white-space:nowrap;color:var(--lime2);font-weight:700}
+  .mi .pregunta{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .mi .pregunta p{margin:0 0 10px;font-size:15px;font-weight:700;color:#fff}
+  .dir{font-size:13px;color:var(--muted);line-height:1.4;margin:6px 0 10px}
+  .mapa{display:inline-block;font-size:13px;font-weight:800;color:#1c220c;background:var(--lime);border-radius:999px;padding:5px 12px;text-decoration:none}
+  .mapa:hover,.mapa:focus{background:var(--lime2)}
+  .btn-grande{display:inline-block;font:inherit;font-weight:800;font-size:16px;color:#1c220c;background:var(--lime);border:none;border-radius:12px;padding:12px 18px;text-decoration:none;cursor:pointer;margin-top:6px}
+  .btn-grande:hover,.btn-grande:focus{background:var(--lime2)}
+  .ubic-acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .pax{display:none;margin:0 0 22px}
+  .pax.show{display:block}
+  .pax-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+  .pax-head h2{margin:0;font-size:22px;color:#fff}
+  .pax-head span{color:var(--muted);font-size:14px}
+  .pax-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .pax-tabs button{font:inherit;font-weight:800;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(10,12,5,.45);color:#fff;cursor:pointer}
+  .pax-tabs button.on{background:var(--lime);color:#1c220c;border-color:var(--lime)}
+  .pax-tabs button:hover,.pax-tabs button:focus{border-color:var(--lime)}
+  .pax-msg{color:var(--muted);font-size:15px;margin:0}
+  .pax-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+  .pax-lista li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .pax-lista .nom{font-weight:700;font-size:15px;color:#fff}
+  .pax-lista .pun{font-size:11px;font-weight:800;letter-spacing:.06em;color:#1c220c;background:var(--lime);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .ruta{font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--lime);margin-bottom:2px}
+  ol{list-style:none;margin:0;padding:0}
+  ol li{padding:10px 0;border-top:1px dashed var(--line)}
+  ol li:first-child{border-top:none;padding-top:0}
+  .etiq{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-bottom:4px;background:var(--lime);color:#1c220c}
+  .punto{font-size:16px;font-weight:700;color:#fff}
+  .hora{font-size:22px;font-weight:800;color:var(--lime2);line-height:1.1}
+  .hora small{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
+  .regreso{margin-top:22px}
+  .guardian{background:rgba(200,227,74,.10);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:4px 0 2px}
+  .guardian .etiq{margin-bottom:2px}
+  .guardian .g-nom{font-weight:800;color:#fff;font-size:15px;margin:4px 0 8px}
+  .guardian .g-sub{font-size:13px;color:var(--muted);margin:0}
+  .guardian .mapa{font-size:12px}
+  .g-aviso{font-size:14px;color:var(--ink);margin:12px 0 0;line-height:1.45}
+  @media (max-width:560px){.hero img.posada{height:90px}.hero img.podemos{height:48px}h1.titulo{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <img class="posada" src="logo-posada.png" alt="Posada Podemos 2026">
+    <img class="podemos" src="logo-podemos.png" alt="Podemos Progresar">
+  </div>
+</header>
+
+<main>
+  <h1 class="titulo">Rutas y puntos de partida</h1>
+
+  <section class="aviso" aria-label="Puntualidad">
+    <h2>✨ ¡Sé puntual!</h2>
+    <p>Llega a tu punto de encuentro a la hora indicada para abordar tu transporte. Revisa con anticipación tu ruta y horario de salida. ¡Así nos aseguramos de que toda la Tribu llegue a tiempo para disfrutar juntos de esta magia! ✨</p>
+    <p style="margin-top:10px"><strong>Consulta tu punto de salida.</strong> Atiende las indicaciones de tu encargado de autobús, que se presentará una vez que estén a bordo.</p>
+  </section>
+
+  <section class="aviso selector" aria-label="Elige tu centro comunitario">
+    <h2>Elige tu centro comunitario</h2>
+    <p>Elige el centro comunitario que registraste en el formulario de confirmación. Al seleccionarlo, verás arriba tu ruta a seguir y tu punto de partida.</p>
+    <label for="sel">Centro comunitario</label>
+    <select id="sel">
+      <option value="">— Selecciona tu centro comunitario —</option>
+    </select>
+  </section>
+
+  <div class="mi" id="mi" aria-live="polite"></div>
+
+  <section class="aviso" aria-label="Ubicación de la posada">
+    <h2>Ubicación de la posada</h2>
+    <p><strong>Jardín Santa Rita</strong></p>
+    <div class="ubic-acciones">
+      <a class="mapa" href="https://maps.app.goo.gl/qF3pfTV82YU9xCr88" target="_blank" rel="noopener">Ver ubicación</a>
+      <button class="btn-grande" type="button" onclick="mostrarPax(null)">Consulta el listado de pasajeros</button>
+    </div>
+  </section>
+
+  <section class="pax" id="pax" aria-label="Listado de pasajeros">
+    <div class="pax-head">
+      <h2>Listado de pasajeros</h2>
+      <span id="pax-total"></span>
+    </div>
+    <div class="pax-tabs" id="pax-tabs"></div>
+    <div id="pax-contenido"></div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="aviso regreso" aria-label="Regreso">
+    <h2>Importante para el regreso</h2>
+    <p>Para el regreso es indispensable que todos aborden su transporte y sigan las indicaciones. Si necesitas retirarte antes, avisa solo al encargado de tu autobús o a algún compañero de tu misma ruta.</p>
+  </section>
+</main>
+
+<script>
+const MAPS = q => `https://www.google.com/maps/search/?api=1&query=Podemos+Progresar+${q}`;
+const INDICACIONES = "https://drive.google.com/file/d/1IWV2otSaKkOF130HLrXE_XjP5s9o92Gl/view?usp=sharing";
+const RUTAS = [
+  {n:1,  salida:"5:30", paradas:[
+    {p:"Atizapán", d:"Av. Progreso Industrial 3, Local 8, Plaza Punta Atizapán.", m:MAPS("Atizapán")},
+    {p:"Tlalnepantla", h:"5:55", d:"Berriozábal 80, Col. San Javier.", m:MAPS("Tlalnepantla")}]},
+  {n:2,  salida:"5:00", paradas:[
+    {p:"Azcapotzalco", d:"Av. Aquiles Serdán 665, Centro Azcapotzalco.", m:MAPS("Azcapotzalco")},
+    {p:"Naucalpan", h:"5:15", d:"Gustavo Baz 98, esquina con Alce Blanco.", m:MAPS("Naucalpan")},
+    {p:"La CIMA", h:"5:45", d:"Av. Rodolfo Gaona 3, Col. Periodista.", m:MAPS("")}]},
+  {n:3,  salida:"4:30", paradas:[
+    {p:"Chalco", d:"Blvd. Vicente Guerrero 38, Local 14, Plaza Diamante.", m:MAPS("Chalco")},
+    {p:"Iztapalapa", h:"5:15", d:"Ermita Iztapalapa 2164, Col. Constitución de 1917.", m:MAPS("Iztapalapa")}]},
+  {n:4,  salida:"4:45", paradas:[
+    {p:"Chimalhuacán", d:"Av. del Peñón 25, Acuitlapilco.", m:MAPS("Chimalhuacan")}]},
+  {n:5,  salida:"4:15", paradas:[
+    {p:"Gustavo A. Madero", d:"Puerto de Mazatlán 23, Local 1, Col. Casas Alemán.", m:MAPS("Gustavo+A.+Madero")},
+    {p:"Tecámac", h:"5:00", d:"Plaza Real de Tecámac, carretera libre México-Pachuca 351, km 35, Local B.", m:MAPS("Tecámac")}]},
+  {n:6,  salida:"4:45", paradas:[
+    {p:"Lerma", d:"Av. Reforma 143, El Panteón.", m:MAPS("Lerma+de+Villada")},
+    {p:"Huixquilucan", h:"5:30", d:"Av. México 110, Dos Ríos.", m:MAPS("Huixquilucan+de+Degollado")}]},
+  {n:7,  salida:"4:45", paradas:[
+    {p:"Ixtapaluca", d:"Paseo de los Pinos 201, Col. Hornos de Santa Bárbara.", m:MAPS("Ixtapaluca")}]},
+  {n:8,  salida:"5:15", paradas:[
+    {p:"Nezahualcóyotl", d:"Av. Sor Juana Inés 222, Col. Metropolitana 2.ª sección.", m:MAPS("Nezahualcoyotl")}]},
+  {n:9,  salida:"5:30", paradas:[
+    {p:"Nicolás Romero", d:"Av. Hidalgo 44, Col. Hidalgo.", m:MAPS("Nicolas+Romero")}]},
+  {n:10, salida:"5:15", paradas:[
+    {p:"Romero Rubio", d:"Av. 20 de Noviembre 228, Local 8, Centro de Cuautitlán.", m:MAPS("Romero+Rubio")},
+    {p:"Tultitlán", h:"5:35", d:"Av. José López Portillo 61, Col. Mariano Escobedo.", m:MAPS("Tultitlan")}]},
+  {n:11, salida:"4:30", paradas:[
+    {p:"Teotihuacán", d:"Av. Hidalgo s/n, Barrio de Purificación.", m:MAPS("Teotihuacan")},
+    {p:"Ecatepec", h:"5:15", d:"Cerezo 1, Boulevares Impala.", m:MAPS("Ecatepec")}]},
+  {n:12, salida:"4:30", paradas:[
+    {p:"Tepotzotlán", d:"Av. Insurgentes 26, Plaza Virreinal Guadalupana.", m:MAPS("Tepotzotlán")},
+    {p:"Zumpango", h:"5:00", d:"Carretera Zumpango-Tecámac 1081, San Sebastián, Plaza San José.", m:MAPS("Zumpango")}]},
+  {n:13, salida:"4:45", paradas:[
+    {p:"Texcoco", d:"Rayón 100-B, Texcoco Centro.", m:MAPS("Texcoco")}]},
+  {n:14, salida:"5:15", paradas:[
+    {p:"Toluca Centro", d:"Av. J. M. Morelos y P. A. Pte. 809, Barrio de la Merced.", m:MAPS("Toluca")}]}
+];
+
+// Listado de pasajeros por ruta: [nombre completo, punto de abordaje]
+const PAX = {
+  1: [["Alejandra Ramirez Ramirez","ATIZAPÁN"],["Angélica Morales Neaves Morales Neaves","TLALNEPANTLA"],["Antonio Cazeres Grajeda","TLALNEPANTLA"],["Antony Emanuel Flores Rivera","ATIZAPÁN"],["Bryan Alejandro Luna Domingo","ATIZAPÁN"],["CAMILO SIMON FELICIANO","ATIZAPÁN"],["Daniel Ambris Herrera","ATIZAPÁN"],["David Sanchez Olvera","TLALNEPANTLA"],["Donato Franco Soto","TLALNEPANTLA"],["Erika Medina Ballesteros","ATIZAPÁN"],["Fabiola Miranda Davila","ATIZAPÁN"],["Guillermo Trujillo Fragoso","TLALNEPANTLA"],["isabel roldan mendieta","TLALNEPANTLA"],["Jesus Rufino Cruz Sánchez","TLALNEPANTLA"],["Lourdes Arlette Martinez Diaz","ATIZAPÁN"],["Luis Antonio Ramirez Moreno","TLALNEPANTLA"],["Maria Guadalupe Garcia Gomez","TLALNEPANTLA"],["María Guadalupe Maceda Madrid","ATIZAPÁN"],["MARIANO MANDUJANO HERNANDEZ","TLALNEPANTLA"],["Miguel Alberto Maldonado Mejia","TLALNEPANTLA"],["Miguel Angel Cobos Rodriguez","TLALNEPANTLA"],["Nayeli Reveles Velazquez","TLALNEPANTLA"],["Paulina Angélica Gómez Tolentino","ATIZAPÁN"],["Zuleima Martinez Cortes","TLALNEPANTLA"]],
+  2: [["axel josafat martinez cruz","AZCAPOTZALCO"],["Brenda Abigail Escobar Robles","AZCAPOTZALCO"],["Brenda Carmona Rojas","AZCAPOTZALCO"],["Claudia Lizeth Velazquez Pacheco","NAUCALPAN DE JUÁREZ"],["Cristina Santos Contreras","AZCAPOTZALCO"],["Daniela Fuentes Perez","AZCAPOTZALCO"],["David Ivan García Martínez","AZCAPOTZALCO"],["Diana Ramirez Gonzalez","LA CIMA"],["Elias Morales Sanchez","AZCAPOTZALCO"],["Erick Ignacio Sánchez Cruz","LA CIMA"],["HILDA HERNANDEZ NUÑEZ","LA CIMA"],["Ignacio Gómez Gómez","AZCAPOTZALCO"],["JACQUELINE GERMAN CASTAÑEDA","LA CIMA"],["Javier David Martinez Martinez","AZCAPOTZALCO"],["Jose eduardo Seseña Herrera","AZCAPOTZALCO"],["Josue Edgar Alvarez Garduño","AZCAPOTZALCO"],["JUAN ANTONIO CABALLERO FERNÁNDEZ","AZCAPOTZALCO"],["Karen Itzel Tamayo Huicochea","AZCAPOTZALCO"],["Karen jacqueline Perez Gomez","NAUCALPAN DE JUÁREZ"],["Linda Itzel Carmona Delgado","NAUCALPAN DE JUÁREZ"],["Madeline Hernández Belmont","AZCAPOTZALCO"],["Mariana Arias Flores","NAUCALPAN DE JUÁREZ"],["Octavio Márquez Amaya","NAUCALPAN DE JUÁREZ"],["Paulaelena Vargas Sanchez","AZCAPOTZALCO"],["Sergio Pérez Bautista","LA CIMA"],["Sheila Isabel Mondragón Ojeada","LA CIMA"],["VANESSA HEREDIA REYES","AZCAPOTZALCO"],["Vianney Montaño Carrasco","AZCAPOTZALCO"]],
+  3: [["Alejandro Angeles Garcia","IZTAPALAPA"],["Alma.beatriz Becerra Gaspar","CHALCO"],["Andres Cabrera Siles","CHALCO"],["Anel Rodriguez Mendez","IZTAPALAPA"],["Ángel Ruben Garcia Avila","IZTAPALAPA"],["Angela Montserrat Velazquez Vazquez","CHALCO"],["ARACELI DIAS DE JESUS","IZTAPALAPA"],["Benjamin Molina Aguilar","CHALCO"],["BRENDA LUISA LOMAS MORALES","CHALCO"],["Candelaria Cardel Gutierrez","CHALCO"],["CARLOS MENDOZA HERNANDEZ","CHALCO"],["Christian Jazmín Martell Bernal","IZTAPALAPA"],["Damian Aquino Soriano","CHALCO"],["Daniela Michelle Hernández Avendaño","CHALCO"],["Diana González Martínez","CHALCO"],["Diana Hernandez Solis","CHALCO"],["DIANA LAURA ANDRES MARTINEZ","IZTAPALAPA"],["Diego Antonio Arias Martínez","IZTAPALAPA"],["Diego Gerardo Lopez Vargas","CHALCO"],["Eduardo David Ruiz Hernández","CHALCO"],["Fernando Martinez Cruz","IZTAPALAPA"],["Francisca Elizabeth Diaz Robles","IZTAPALAPA"],["Francisco Ramos Serafín","CHALCO"],["Gabriela Martínez Trujillo","IZTAPALAPA"],["GUILLERMO MAURICIO TORRES IZQUIERDO","IZTAPALAPA"],["Jair Enrique Medrano Martinez","CHALCO"],["Jessica Azucena Solis Hernández","IZTAPALAPA"],["Jesus alejandro Almanza Hernandez","CHALCO"],["Jesus Antonio Colin Domínguez","IZTAPALAPA"],["Jesusy Huerta Rangel","IZTAPALAPA"],["Jonathan Lopez Meza","CHALCO"],["Juan carlos Avila Monroy","CHALCO"],["Juan Carlos Lopez Francis","IZTAPALAPA"],["KAREN ARELI HERNANDEZ HERNANDEZ","CHALCO"],["KAREN DE JESÚS MAXIMILIANO GOMEZ","CHALCO"],["Karen Irais Melo Suarez","IZTAPALAPA"],["Karla Adriana Torres Arellano","CHALCO"],["Luis Angel Márquez Aparicio","IZTAPALAPA"],["MARISELA GUEVARA BOSIER","IZTAPALAPA"],["Mónica Martínez Villalón","CHALCO"],["Pedro Edgar Gutiérrez Flores","IZTAPALAPA"],["Rosa Vaca Márquez","IZTAPALAPA"],["Sandra Pérez Casas","CHALCO"],["Selene zurisadai Alvarado Dominguez","IZTAPALAPA"],["SOCORRO SOLIS RUBIO","CHALCO"],["Victor Moreno Diaz","CHALCO"],["Viviana Elizabeth Martinez Avelino","CHALCO"],["WENDI JAZMIN SALAS MENDEZ","CHALCO"],["Yair Sinzun Murguia","CHALCO"]],
+  4: [["Alberto Almanza Salvador","CHIMALHUACÁN"],["ALEJANDRO DANIEL JAIN FIERRO","CHIMALHUACÁN"],["Alexis Eduardo Mendoza Arizmendi","CHIMALHUACÁN"],["Alvaro Galicia Mojica","CHIMALHUACÁN"],["Angelica Guadalupe Sanchez Rivera","CHIMALHUACÁN"],["Ariana Isabel Monroy Muñoz","CHIMALHUACÁN"],["Benjamin Martinez Silva","CHIMALHUACÁN"],["CESAR ALEJANDRO RAMIREZ GARCIA","CHIMALHUACÁN"],["Daniel cruz zenon","CHIMALHUACÁN"],["Eduardo Benjamin Hernández Peralta","CHIMALHUACÁN"],["Gloria Yael Santiago Fierro","CHIMALHUACÁN"],["Ismael Mendoza Castillo","CHIMALHUACÁN"],["JAZMIN JOSELIN CRUZ FLORES","CHIMALHUACÁN"],["Jose de Jesús Monzalvo Garcia","CHIMALHUACÁN"],["Jose ricardo Martínez Chairez","CHIMALHUACÁN"],["Laura Gomez Vega","CHIMALHUACÁN"],["Laura Leticia Becerril Sanches","CHIMALHUACÁN"],["Leydi Duran Duran Inacua","CHIMALHUACÁN"],["Luis Enrique García Ibañez","CHIMALHUACÁN"],["Luis Iván González Sánchez","CHIMALHUACÁN"],["Manuel Alejandro Santoyo Castillo","CHIMALHUACÁN"],["MARIA NELI RIVERA CANTERO","CHIMALHUACÁN"],["Nancy nayeli Cruz Mena","CHIMALHUACÁN"],["Ramiro Fernández Balladares","CHIMALHUACÁN"],["Ricardo Martinez Godínez","CHIMALHUACÁN"],["Rodrigo Beltran Ocampo","CHIMALHUACÁN"],["RUBI REFUGIO SANCHEZ","CHIMALHUACÁN"],["Sarai Constantino Gonzalez","CHIMALHUACÁN"],["Saúl Alejandro García Quintana","CHIMALHUACÁN"],["Tania Montero Hernandez","CHIMALHUACÁN"],["Valeria Paulina Sanchez Nava","CHIMALHUACÁN"],["Vicente Enrique Urive Garcia","CHIMALHUACÁN"],["Yacxel Quetzalli Peralta Dominguez","CHIMALHUACÁN"],["YADIRA HERNANDEZ SANTIAGO","CHIMALHUACÁN"],["Yessenia Vanessa Guarneros Juan","CHIMALHUACÁN"]],
+  5: [["Adriana Guadalupe Peña Ordaz","GUSTAVO A. MADERO"],["America Fernanda Camacho Hernandez","TECÁMAC"],["Angelina Juarez Badillo","TECÁMAC"],["Ariel Arriaga Fuentes","TECÁMAC"],["Balam Quitze GARCIA GALINDO","TECÁMAC"],["Brittany Cisneros Badillo","GUSTAVO A. MADERO"],["CAROLINA BAEZ BARRIENTOS","GUSTAVO A. MADERO"],["Cinthia Itzel Pedroza Pesquera","GUSTAVO A. MADERO"],["Corina alejandra Acevedo Jimenez","GUSTAVO A. MADERO"],["David Reyes Cadena","GUSTAVO A. MADERO"],["Elizabeth Bautista Garcia","GUSTAVO A. MADERO"],["Erendira Cervantes Luna","TECÁMAC"],["Eréndira Su Trujano López","GUSTAVO A. MADERO"],["Eva García Avalos","GUSTAVO A. MADERO"],["Fernanda Irais Falcón García","GUSTAVO A. MADERO"],["FERNANDO ORTEGA HERNANDEZ","GUSTAVO A. MADERO"],["Geraldo Pineda Cruz","TECÁMAC"],["Ivan Figueroa Espadin","TECÁMAC"],["Johana Lisbeth Ramirez Colin","TECÁMAC"],["Jonathan Osmar Rodriguez Severiano","TECÁMAC"],["Jose carlos Rios De los angeles","GUSTAVO A. MADERO"],["JUAN CARLOS HERNANDEZ MARTINEZ","TECÁMAC"],["Leydi Noemí Gamboa Becerra","TECÁMAC"],["LUCIA CRUZ RODRIGUEZ","TECÁMAC"],["Luz Nallely Esquivel Hinojosa","GUSTAVO A. MADERO"],["Maria Fernanda Huizar Villegas","GUSTAVO A. MADERO"],["Marisol Teran Martinez","GUSTAVO A. MADERO"],["Martha Karina Gonzalez Lopez","TECÁMAC"],["Martha Maldonado Matias","GUSTAVO A. MADERO"],["Miguel Angel Ramos Martinez","TECÁMAC"],["Miriam Castillo Lopez","TECÁMAC"],["Nancy Chimal Rodriguez","GUSTAVO A. MADERO"],["Nancy Nataly Juarez Ponce","TECÁMAC"],["ODRA CONCEPCION JIMENEZ GONZALEZ","TECÁMAC"],["Rocío García Rojo","TECÁMAC"],["ROSARIO CARRRERA CRUZ","GUSTAVO A. MADERO"],["Sharon Eunice Alcántara Anacleto","GUSTAVO A. MADERO"],["Silvia Blas Segundo","TECÁMAC"],["VERONICA SILVIA VALDEZ VAZQUEZ","TECÁMAC"]],
+  6: [["Alex Severino De la cruz","HUIXQUILUCAN"],["ALONDRA ABARCA CHAGALA","HUIXQUILUCAN"],["ANALLELY GUADALUPE MUÑOZ RODRIGUEZ","HUIXQUILUCAN"],["Christian Bryan Villantes Herrera","HUIXQUILUCAN"],["Cristian Figueroa Arzate","LERMA"],["Daniela Monserrath Guerrero Vazquez","LERMA"],["Dulce crista Gonzalez Morales","LERMA"],["ELIUT ROMERO PEREZ","LERMA"],["Enrique Antonio Lopez Romano","HUIXQUILUCAN"],["Enrique Rivera Ceron","LERMA"],["Guadalupe Lopez Solorio","HUIXQUILUCAN"],["Itzel Edith Sandoval Carrillo","HUIXQUILUCAN"],["Ivan Serrano Hernandez","LERMA"],["Jazmín Dorantes Camarena","LERMA"],["Jhoany Usiel Flores Mayoral","HUIXQUILUCAN"],["Jose de Jesús Acosta Vergara","HUIXQUILUCAN"],["José de Jesús Reyes Bermúdez","LERMA"],["Josué Lugo García","LERMA"],["Juan Carlos Vera Velazquez","LERMA"],["Juan Gabriel Vazquez Diaz","HUIXQUILUCAN"],["Juan Ricardo Martínez Salazar","LERMA"],["Juana Garcia Guadarrama","HUIXQUILUCAN"],["Leticia Hernández Juarez","HUIXQUILUCAN"],["Lizeth Paredes Orihuela","LERMA"],["Luis Enrique Peña Meza","LERMA"],["Luis Fernando García Romero","LERMA"],["Margarita peron Tovar","HUIXQUILUCAN"],["Miguel Angel Bombela Arellano","HUIXQUILUCAN"],["MONICA VELAZQUEZ HERNANDEZ","LERMA"],["Montserrat Servin Comboy","HUIXQUILUCAN"],["Perfecto Gonzalez Carrera","LERMA"],["Rocio Solis Montero","HUIXQUILUCAN"],["RUBEN CONTRERAS MORENO","LERMA"],["Vanessa Nava Nava","HUIXQUILUCAN"],["Zhandra Karolina Arévalo Barrios","LERMA"]],
+  7: [["Adrian Carmona Cortes","IXTAPALUCA"],["Alba Lourdes Alas Marroquín","IXTAPALUCA"],["Amairani Vanessa Patiño Andrade","IXTAPALUCA"],["Ana María Gutiérrez Cruz","IXTAPALUCA"],["Ayde Leticia Estrada Cardoza","IXTAPALUCA"],["Citlali Ortega Valdivia","IXTAPALUCA"],["Daniel CRUZ Zuñiga","IXTAPALUCA"],["Dora patricia Alvarado Gonzalez","IXTAPALUCA"],["Edgar Adrian López Maldonado","IXTAPALUCA"],["Eric Julio Chavez Portilla","IXTAPALUCA"],["Fernando Alejandro Hernandez Romero","IXTAPALUCA"],["Hector Angel Núñez Maldonado","IXTAPALUCA"],["Irvin Manuel Barrera Delgado","IXTAPALUCA"],["Jazmin marislea Yañez Martinez","IXTAPALUCA"],["Jorge Ulises Torres Cruz","IXTAPALUCA"],["Jose fabian Ibañez Hernandez","IXTAPALUCA"],["Jose Roberto Rodríguez Vargas","IXTAPALUCA"],["KAREN MARLENE VAZQUEZ LIRA","IXTAPALUCA"],["Lorena Guadalupe Alamilla Espinoza","IXTAPALUCA"],["Maria Aurora Herrera Domínguez","IXTAPALUCA"],["Maria del Consuelo Torres Cortes","IXTAPALUCA"],["Monserrat Velazquez Rivera","IXTAPALUCA"],["Nancy Abigail Hernández Hernández","IXTAPALUCA"],["Oscar Alberto Alvarez Morales","IXTAPALUCA"],["Raul Zavaleta Cortes","IXTAPALUCA"],["Rosaura Gómez Hernández","IXTAPALUCA"],["Tania Salazar Zuñiga","IXTAPALUCA"],["Yazmin Moran Gutiérrez","IXTAPALUCA"]],
+  8: [["Alfonso Ramos Anastacio","NEZAHUALCÓYOTL"],["Alfredo Hernández Méndez","NEZAHUALCÓYOTL"],["Ana Laura Sanchez Martinez","NEZAHUALCÓYOTL"],["Ana Sofia Velarde Silva","NEZAHUALCÓYOTL"],["Anahi Rodríguez Mendez","NEZAHUALCÓYOTL"],["Argel Vazquez Lomas","NEZAHUALCÓYOTL"],["Berenice Franco Cardenas","NEZAHUALCÓYOTL"],["Blanca Estrella López Rivera","NEZAHUALCÓYOTL"],["CARLA JOSELIN ALVARADO COUTIÑO","NEZAHUALCÓYOTL"],["Carmen Jessica Perez Monterosa","NEZAHUALCÓYOTL"],["Ciria Carolina Hernandez Cuellar","NEZAHUALCÓYOTL"],["Daniel Pérez Osorio","NEZAHUALCÓYOTL"],["Diego Armando Corona Mejía","NEZAHUALCÓYOTL"],["Dinora Karina Maribel Hernandez Rojas","NEZAHUALCÓYOTL"],["Eduardo Lazcano Ramirez","NEZAHUALCÓYOTL"],["Elizabeth Hernández Benitez","NEZAHUALCÓYOTL"],["EPIFANIA EUGENIO ANACLETO","NEZAHUALCÓYOTL"],["Eric Dominguez Leal","NEZAHUALCÓYOTL"],["Evelyn Yairet Aparicio Lizardi","NEZAHUALCÓYOTL"],["Felipe de Jesús Silva Jimenez","NEZAHUALCÓYOTL"],["Fredy esteban Flores Gomez","NEZAHUALCÓYOTL"],["GUSTAVO CABALLERO QUIROZ","NEZAHUALCÓYOTL"],["Jazmin Guadalupe Bernabe Guerra","NEZAHUALCÓYOTL"],["JOHANA LIZETH HERNANDEZ SALAS","NEZAHUALCÓYOTL"],["JORGE ENRIQUE VIDAL CORDERO","NEZAHUALCÓYOTL"],["Jose Angel Mujica Ramirez","NEZAHUALCÓYOTL"],["José Juan Duran Lira","NEZAHUALCÓYOTL"],["KAREEN AZUCENA RUELAS ALVAREZ","NEZAHUALCÓYOTL"],["Karen Andrea Ramírez Molina","NEZAHUALCÓYOTL"],["Lourdes Apolonio Serna","NEZAHUALCÓYOTL"],["Luis Andrés Bravo González","NEZAHUALCÓYOTL"],["Luis Antonio Guerrero Orozco","NEZAHUALCÓYOTL"],["Luis Daniel Torres Medina","NEZAHUALCÓYOTL"],["Maria Dolores Hernandez Vazquez","NEZAHUALCÓYOTL"],["María teresa Maya Martínez","NEZAHUALCÓYOTL"],["Miguel Ángel Buendia Hernandez","NEZAHUALCÓYOTL"],["Miguel Angel Rodriguez De Jesus","NEZAHUALCÓYOTL"],["MILTON ANDRES MALDONADO ANGEL","NEZAHUALCÓYOTL"],["ORALIA ZACATE PAREDES","NEZAHUALCÓYOTL"],["Oscar Mendoza González","NEZAHUALCÓYOTL"],["Pedro Artemio Jimenez Cervantes","NEZAHUALCÓYOTL"],["Rafael Alejandro Robles Martínez","NEZAHUALCÓYOTL"],["Rosa Maria Martínez Marin","NEZAHUALCÓYOTL"],["Stephanie Rocio Aguilar Sandoval","NEZAHUALCÓYOTL"],["YOLANDA BARRIENTOS ORTEGA","NEZAHUALCÓYOTL"]],
+  9: [["Alejandro Gamez Casimiro","NICOLÁS ROMERO"],["Alex Jonathan Gonzalez ramirez","NICOLÁS ROMERO"],["Alexis Mora Mayo","NICOLÁS ROMERO"],["Alondra Recendiz Martínez","NICOLÁS ROMERO"],["Brandon Uriel Reyes Moreno","NICOLÁS ROMERO"],["BRYAN CHAVEZ RINCON","NICOLÁS ROMERO"],["Carla Karina Sandoval Roa","NICOLÁS ROMERO"],["Carlos angel Osnaya Monroy","NICOLÁS ROMERO"],["Carol Yareth Zamudio Herrera","NICOLÁS ROMERO"],["DANIEL RODRIGUEZ RIVERA","NICOLÁS ROMERO"],["Edwin Jair Ordóñez Mateos","NICOLÁS ROMERO"],["Ericka Cardelas Cuevas","NICOLÁS ROMERO"],["FABIOLA MEZA CRUZ","NICOLÁS ROMERO"],["Héctor Solis Landaverde","NICOLÁS ROMERO"],["IRVING HERNANDEZ ANIBAL","NICOLÁS ROMERO"],["Jacqueline Guadalupe Perez Martinez","NICOLÁS ROMERO"],["JAQUELINE ITEHUA TORRES","NICOLÁS ROMERO"],["Jessenia Andrea Alvarez Avalos","NICOLÁS ROMERO"],["Jobanni Flores Fuentes","NICOLÁS ROMERO"],["JORGE ARMANDO HERNANDEZ CERVANTES","NICOLÁS ROMERO"],["Jorge Castelan Garcia","NICOLÁS ROMERO"],["Jose Alberto Salgado Rodríguez","NICOLÁS ROMERO"],["José Sebastian Valencia Jaimes","NICOLÁS ROMERO"],["Juan emiliano Ortiz Sánchez","NICOLÁS ROMERO"],["Leonardo Jiménez Ramírez","NICOLÁS ROMERO"],["Luis Adrián Del angel Alejo","NICOLÁS ROMERO"],["Luis Angel Martinez Gutierrez","NICOLÁS ROMERO"],["Mayela Janeth Rincón Gomez","NICOLÁS ROMERO"],["Nicolas Alberto Ramos Montiel","NICOLÁS ROMERO"],["Osbeidy Yoselin Zarza Torres","NICOLÁS ROMERO"],["Rodolfo Diaz Valerio","NICOLÁS ROMERO"],["Sara Anahí Rodriguez Gonzalez","NICOLÁS ROMERO"],["VANESSA SANTOS BENITEZ","NICOLÁS ROMERO"],["Verónica Ramírez Rosales","NICOLÁS ROMERO"],["Wendy Marlen Patiño Moreno","NICOLÁS ROMERO"]],
+  10: [["Alondra Lizette Guevara Santoyo","ROMERO RUBIO"],["ARMANDO NAVA MONTAÑO","ROMERO RUBIO"],["CARMEN GABRIELA LEAL MARTINEZ","ROMERO RUBIO"],["Cesar Eliseo Garcia Cobos","ROMERO RUBIO"],["eduardo moises vega villalobos","ROMERO RUBIO"],["Edwin Alexander Pérez Flores","TULTITLÁN"],["Gerardo Herrera Olvera","TULTITLÁN"],["GUADALUPE ESPINOLA GONZALEZ","ROMERO RUBIO"],["Guadalupe Miguel angel Villegas Carrillo","ROMERO RUBIO"],["Héctor miguel Marin Hernandez","ROMERO RUBIO"],["Isabel Guadalupe Zuñiga Hernandez","TULTITLÁN"],["Israel Juarez Cadena","TULTITLÁN"],["Ivan Giovanni Martinez Giron","ROMERO RUBIO"],["JESÚS ANTONIO CARBAJAL PEÑA","TULTITLÁN"],["Karen Sarahi Orta Martínez","TULTITLÁN"],["Lizbeth Lilian Bautista Mejia","ROMERO RUBIO"],["Luis Carlos Hernández Hernández","ROMERO RUBIO"],["Maria Fernanda Carcaño Bautista","TULTITLÁN"],["Migue Ángel Mendoza Bucio","TULTITLÁN"],["MIGUEL ANGEL ARIAS ARIAS","ROMERO RUBIO"],["Miguel Ángel Verag Pérez","ROMERO RUBIO"],["Monserrat Salinas Rojas","TULTITLÁN"],["NAYELI LIZETH MENDOZA MONDRAGON","ROMERO RUBIO"],["Norma Guadalupe Guadarrama Gonzalez","TULTITLÁN"],["Omar Peralta Vera","ROMERO RUBIO"],["Oscar Rodriguez Lopez","ROMERO RUBIO"],["Román Alexander Ponce Hidalgo","ROMERO RUBIO"],["Saul Sanchez Velazquez","ROMERO RUBIO"],["Tomas Becerril Sanchez","ROMERO RUBIO"]],
+  11: [["Adriana Perez Diaz","TEOTIHUACÁN"],["Alexander Neftali Alvarez Gadea","TEOTIHUACÁN"],["Alexis Dionisio Colula","ECATEPEC"],["Alexis Garcia Torres","TEOTIHUACÁN"],["ANA LIZBETH ORTIZ GONZALEZ","TEOTIHUACÁN"],["Ángel Daniel Rodríguez Davila","ECATEPEC"],["Arely Guadalupe Ramires Armenta","ECATEPEC"],["Carina Rodríguez González","ECATEPEC"],["Carlos daniel Torres Lemus","ECATEPEC"],["Claudia Arisbeth Miranda Vazquez","TEOTIHUACÁN"],["Claudia nayelli Leyva Soto","ECATEPEC"],["Dalia Mayte Lopez Juarez","ECATEPEC"],["Diana Tapia Miranda","ECATEPEC"],["Diego Armando Hernandez Cedillo","TEOTIHUACÁN"],["Dulce jazmin Rivero Granillo","ECATEPEC"],["Dulce Nayelli Acosta Meza","TEOTIHUACÁN"],["Edgar Felipe Mendoza Mendez","TEOTIHUACÁN"],["edgardo Hernandez calderon","ECATEPEC"],["Elena Loera Flores","ECATEPEC"],["Elizabeth Rivero Garibay","TEOTIHUACÁN"],["Erika Carolina Guevara estrada","ECATEPEC"],["ERIKA SEGURA PINEDA","TEOTIHUACÁN"],["Erika Vazquez Rojas","ECATEPEC"],["GERMAN LOPEZ BAHENA","ECATEPEC"],["Grisel Natividad Rosales Laguna","ECATEPEC"],["Isela Paola Hernández Sánchez","ECATEPEC"],["Ivan Getsemani Onofre Miranda","ECATEPEC"],["Joselyne Guadalupe Olvera Lora","TEOTIHUACÁN"],["Juan Jose Sanchez Del valle","ECATEPEC"],["JUDITH DEL CARMEN TREJO DEL TORO","ECATEPEC"],["LEYDI VICTORIA UICAB MENDOZA","ECATEPEC"],["Luis Angel Elizalde Munguia","ECATEPEC"],["MARIA ALEJANDRA TZOMPANTZI JIMENEZ","TEOTIHUACÁN"],["Miguel angel Lopez Sánchez","ECATEPEC"],["Miriam Rivera Leon","ECATEPEC"],["Monica Berenice Zamora Corrales","ECATEPEC"],["Neftali Mata Ponciano","ECATEPEC"],["Pamela sarai Cornejo Osorio","TEOTIHUACÁN"],["Ricardo Garcia Avila","ECATEPEC"],["Ricardo Perez Hernandez","TEOTIHUACÁN"],["Silvia Amador Gomez","ECATEPEC"],["Uriel Alba Yañez","TEOTIHUACÁN"],["WENDY VALERIA JUAN GARCIA","ECATEPEC"],["WUENDHI BERENISE SEPULVEDA RAMIREZ","TEOTIHUACÁN"],["Yasmin Ortiz Luviano","ECATEPEC"],["Zaida Arisveth Alvarado Montiel","ECATEPEC"]],
+  12: [["Alejandra Ortega Juarez","ZUMPANGO"],["Ana Cristina Zuñiga Vicente","ZUMPANGO"],["ANAYELI LUNA GALVEZ","ZUMPANGO"],["Cintli Rubio Muñoz","TEPOTZOTLÁN"],["DIANA HERNANDEZ GARCIA","ZUMPANGO"],["Diana Muñoz Resendiz","TEPOTZOTLÁN"],["Ediht Gonzalez Flores","ZUMPANGO"],["Eduardo Elias Reyes Jimenez","TEPOTZOTLÁN"],["EDWIN JAIR Villaseñor Rojas","ZUMPANGO"],["Elvia Miranda Figueroa","ZUMPANGO"],["Erik Ramirez Ramirez no","ZUMPANGO"],["Francisco Martinez Quintana","ZUMPANGO"],["Itzel Malinaly Gómez Gómez","ZUMPANGO"],["Iván Suarez Estrada","ZUMPANGO"],["Janhitzi Deniss Moya Prado","ZUMPANGO"],["Jose marcos Amaro Santana","TEPOTZOTLÁN"],["Joselin Neysel Aguilera Lopez","ZUMPANGO"],["Julio Cesar Romero Diaz","ZUMPANGO"],["Kimberly sharin mirsha Juárez Luna","ZUMPANGO"],["LAURA CYNTHIA COLLI REYES","ZUMPANGO"],["Lizbeth Martinez Buendia","ZUMPANGO"],["MARIANN YULIET GUTIERREZ CASTELAN","TEPOTZOTLÁN"],["Marlen Juarez Ramirez","ZUMPANGO"],["MIGUEL ANGEL GAMBOA MIRANDA","ZUMPANGO"],["Monzarello Michael Mendoza Corona","ZUMPANGO"],["Pablo Fernando Picazo Zamora","ZUMPANGO"],["Paloma Quetzalli Perez Montaño","ZUMPANGO"],["Sandra Diaz Hernandez","ZUMPANGO"],["Sehila Granados Quiñones","ZUMPANGO"],["Ximena Galicia Cerón","ZUMPANGO"]],
+  13: [["Alan Parra Torres","TEXCOCO"],["Alma Delia Perez Maldonado","TEXCOCO"],["Angélica Liliana Gómez Malanco","TEXCOCO"],["Armando Roldan Olivares","TEXCOCO"],["Carlos Enrique Ramirez Sanchez","TEXCOCO"],["Carlos Sánchez Ocón","TEXCOCO"],["David Gonzalez De la Cruz","TEXCOCO"],["Diego Sanchez Sanchez","TEXCOCO"],["Elia Xochitl Jiménez Daniel","TEXCOCO"],["Fernando Galicia Gordo","TEXCOCO"],["GABRIEL ZARATE RODRIGUEZ","TEXCOCO"],["Gabriela Garcia Galan","TEXCOCO"],["GUADALUPE GRISELDA CARRILLO ORDAZ","TEXCOCO"],["Hugo Salvador Marin Berriel","TEXCOCO"],["Itzel Pauline Garcia Aguado","TEXCOCO"],["Jessica Itzayana Magos Hernandez","TEXCOCO"],["JESUS GONZALEZ PEREZ","TEXCOCO"],["Jhatzin Gomez Betanzos","TEXCOCO"],["Jorge Vivas Hernández","TEXCOCO"],["Jose Alejandro Cuevas Carpinteyro","TEXCOCO"],["Jose Emmanuel Lopez Bojorges","TEXCOCO"],["Juan Carlos Espinosa Regino","TEXCOCO"],["Leslie Sayury Zavala Alvarado","TEXCOCO"],["Luz Michelle Ortiz Ortiz","TEXCOCO"],["Marcos Elias Guillen Mendoza","TEXCOCO"],["MARIA DE JESUS BELTRAN ESOINOZA","TEXCOCO"],["María del Carmen Perez Elizalde","TEXCOCO"],["Nancy Nallely Robles Olvera","TEXCOCO"],["NORBERTO Castillo Quintero","TEXCOCO"],["Ricardo Vazquez Estrada","TEXCOCO"],["Rosalina Carrillo Ramirez","TEXCOCO"],["Saul Espejel Herrera","TEXCOCO"],["Veronica Flores Reyes","TEXCOCO"],["Xochitl Leticia Hernández Aragón","TEXCOCO"]],
+  14: [["Adriana Sarahi Escalona Cruz","TOLUCA CENTRO"],["Aldo Daniel Alvarez Jiménez","TOLUCA CENTRO"],["Aldo Yael González Castillo","TOLUCA CENTRO"],["Alexis Arellano Escandon","TOLUCA CENTRO"],["Alexis jair Quintero González","TOLUCA CENTRO"],["Alma Rico Nute","TOLUCA CENTRO"],["Ana Laura Solis Díaz","TOLUCA CENTRO"],["Angelica Robles Lara","TOLUCA CENTRO"],["Annie Xochitl García Velazco","TOLUCA CENTRO"],["antonino salazar Velázquez","TOLUCA CENTRO"],["Ariana Rodriguez Cuadros","TOLUCA CENTRO"],["Beatriz Santiz Flores","TOLUCA CENTRO"],["Brandon Michael Vega González","TOLUCA CENTRO"],["Brenda p Mendoza Sanchez","TOLUCA CENTRO"],["CHRISTIAN CUERO ANDREW","TOLUCA CENTRO"],["Cuauhtémoc Borboa Rivera","TOLUCA CENTRO"],["Daniel Alfredo De león Hernández","TOLUCA CENTRO"],["Daniel Horacio Guadarrama Davila","TOLUCA CENTRO"],["Diana Margarita Matias Cienega","TOLUCA CENTRO"],["Dora Luz Moreno Saldaña","TOLUCA CENTRO"],["Eduardo Lopez Cruz","TOLUCA CENTRO"],["Elizabeth FLORES Becerril","TOLUCA CENTRO"],["Emmanuel Alejandro Nava Uribe","TOLUCA CENTRO"],["Hugo enrique Rojas Nolasco","TOLUCA CENTRO"],["Ivonne Martínez Ayala","TOLUCA CENTRO"],["Jesús Santiago Soto Trujillo","TOLUCA CENTRO"],["Jocelin Guadarrama Ceballos","TOLUCA CENTRO"],["Jose Antonio Alvarez Sanchez","TOLUCA CENTRO"],["JUAN CARLOS MONTALVO MARTINEZ","TOLUCA CENTRO"],["Laura Berenice Santillan Vega","TOLUCA CENTRO"],["Lizbeth Alcántara Díaz","TOLUCA CENTRO"],["Maricela Lopez Peña","TOLUCA CENTRO"],["Mauricio Erick Sánchez Gómez","TOLUCA CENTRO"],["MAXIMINA MARTINEZ SANCHEZ","TOLUCA CENTRO"],["Miguel Alberto Arriaga Palma","TOLUCA CENTRO"],["Norma Angelica Mejia Vallejo","TOLUCA CENTRO"],["RAFAEL JOEL VILLEGAS ESCOTO","TOLUCA CENTRO"],["Rafael Mendez Andrade","TOLUCA CENTRO"],["Raúl Carlos MORENO Medina","TOLUCA CENTRO"],["Rogelio Garduño Castillo","TOLUCA CENTRO"],["Rosa Rojas López","TOLUCA CENTRO"],["ROSELY GARCIA SILES","TOLUCA CENTRO"],["Sendy Guadalupe Salinas Muciño","TOLUCA CENTRO"],["Sonia Lucía López","TOLUCA CENTRO"],["Valeria Sanchez Mondragón","TOLUCA CENTRO"],["YESENIA RUBI GONZALEZ GARCIA","TOLUCA CENTRO"]]
+};
+
+const pad = n => String(n).padStart(2, "0");
+
+// Guardianes de ruta (encargados de camión)
+const GUARDIANES = {
+  1:  {nombre:"Erika Medina Ballesteros", cel:"5611923136"},
+  2:  {nombre:"Cristina Santos Contreras", cel:"5512254451"},
+  3:  {nombre:"Karen de Jesús Maximiliano Gomez", cel:"5611923136"},
+  4:  {nombre:"Cesar Alejandro Ramirez Garcia", cel:"5637733691"},
+  5:  {nombre:"Elizabeth Bautista Garcia", cel:"5616238156"},
+  6:  {nombre:"Ivan Serrano Hernandez", cel:"7291755816"},
+  7:  {nombre:"Yazmin Moran Gutiérrez", cel:"5586148499"}
+};
+function guardianHTML(n){
+  const g = GUARDIANES[n];
+  if (!g) return `<div class="guardian"><span class="etiq">Guardián de ruta</span><div class="g-nom">Por asignar</div><p class="g-sub">Te lo informaremos más adelante.</p></div>`;
+  return `<div class="guardian"><span class="etiq">Guardián de ruta</span><div class="g-nom">${g.nombre}</div><p class="g-sub">Contacto: ${g.cel}</p></div>`;
+}
+const horaDe = (r, i) => i === 0 ? r.salida : r.paradas[i].h;
+const grid = document.getElementById("grid");
+const sel = document.getElementById("sel");
+const mi = document.getElementById("mi");
+const pax = document.getElementById("pax");
+
+// Centros comunitarios (cada punto de abordaje), en orden alfabético
+const centros = [];
+RUTAS.forEach(r => r.paradas.forEach((p, i) => centros.push({r, i, nombre: p.p})));
+centros.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+centros.forEach((c, k) => {
+  const opt = document.createElement("option");
+  opt.value = k;
+  opt.textContent = `${c.nombre} (Ruta ${pad(c.r.n)})`;
+  sel.appendChild(opt);
+});
+
+// Listado de pasajeros: n = número de ruta (o null para elegir)
+function mostrarPax(n){
+  const tabs = document.getElementById("pax-tabs");
+  const cont = document.getElementById("pax-contenido");
+  const total = document.getElementById("pax-total");
+  tabs.innerHTML = RUTAS.map(r => `<button type="button" class="${r.n === n ? "on" : ""}" onclick="mostrarPax(${r.n})">Ruta ${pad(r.n)}</button>`).join("");
+  if (!n) {
+    total.textContent = "";
+    cont.innerHTML = `<p class="pax-msg">Elige una ruta para ver quiénes van en ese autobús.</p>`;
+  } else {
+    const lista = [...PAX[n]].sort((a, b) => a[1].localeCompare(b[1], "es") || a[0].localeCompare(b[0], "es"));
+    total.textContent = `${lista.length} socios`;
+    cont.innerHTML = `<ul class="pax-lista">` + lista.map(([nombre, punto]) =>
+      `<li><span class="nom">${nombre}</span><span class="pun">${punto}</span></li>`).join("") + `</ul>`;
+  }
+  pax.classList.add("show");
+  pax.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+sel.addEventListener("change", () => {
+  if (sel.value === "") { mi.classList.remove("show"); mi.innerHTML = ""; return; }
+  const c = centros[Number(sel.value)];
+  const p = c.r.paradas[c.i];
+  const esSalida = c.i === 0;
+  const seq = c.r.paradas.map((q, i) => `
+      <li class="${i === c.i ? "actual" : ""}"><span>Salida: ${q.p}</span><span>${horaDe(c.r, i)} p. m.</span></li>`).join("");
+  mi.innerHTML = `
+    <div class="etiqueta">Tu ruta</div>
+    <div class="ruta-grande">RUTA ${pad(c.r.n)}</div>
+    <p class="pp">Tu punto de ${esSalida ? "partida" : "abordaje"}: <b>${p.p}</b></p>
+    <p class="pp">Hora: <b>${horaDe(c.r, c.i)} p. m.</b></p>
+    <div class="dir">${p.d}</div>
+    <div class="ubic-acciones" style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="mapa" href="${p.m}" target="_blank" rel="noopener">Ver ubicación</a>
+      <a class="mapa" href="${INDICACIONES}" target="_blank" rel="noopener">Indicaciones</a>
+    </div>
+    <ul class="seq">${seq}</ul>
+    ${guardianHTML(c.r.n)}
+    <p class="g-aviso">Atiende las indicaciones de tu guardián de ruta e identifícate con él o ella al abordar el autobús.</p>
+    <div class="pregunta">
+      <p>¿Quieres consultar la lista de pasajeros de tu autobús?</p>
+      <button class="btn-grande" type="button" onclick="mostrarPax(${c.r.n})">Consultar pasajeros de la Ruta ${pad(c.r.n)}</button>
+    </div>`;
+  mi.classList.add("show");
+  mi.scrollIntoView({behavior: "smooth", block: "nearest"});
+});
+
+grid.innerHTML = RUTAS.map(r => {
+  const puntos = r.paradas.map((p, i) => {
+    return `<li><span class="etiq">Salida</span><div class="punto">${p.p}</div><div class="hora">${horaDe(r, i)}<small>p. m.</small></div></li>`;
+  }).join("");
+  return `<article class="card">
+    <div class="ruta">RUTA ${pad(r.n)}</div>
+    ${guardianHTML(r.n)}
+    <ol>${puntos}</ol>
+  </article>`;
+}).join("");
+</script>
+</body>
+</html>
