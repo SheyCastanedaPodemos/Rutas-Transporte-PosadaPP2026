@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rutas de transporte · Posada Podemos 2026</title>
+<meta name="claude:search" content="Consulta de rutas, puntos de partida y pasajeros para la Posada Podemos 2026: elige tu centro comunitario para ver tu ruta, tu punto de partida y la ubicación, y consulta el listado de socios de cada autobús. Incluye aviso de puntualidad y aviso sobre el regreso. Estilo oscuro verde olivo con acentos dorados y verde lima, con los logos de la Posada y de Podemos Progresar.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -30,8 +31,8 @@
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   .hero{padding:22px 24px 6px}
   .hero-in{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-  .marca{font-weight:800;font-size:22px;color:#fff;letter-spacing:.02em}
-  .marca em{font-style:normal;color:var(--lime)}
+  .hero img.posada{height:118px;width:auto;display:block}
+  .hero img.podemos{height:64px;width:auto;display:block}
   main{max-width:1000px;margin:0 auto;padding:12px 24px 40px}
   h1.titulo{margin:14px 0 18px;font-size:44px;font-weight:800;line-height:1.1;color:#fff;letter-spacing:.005em;text-shadow:0 0 18px rgba(200,227,74,.35)}
   .aviso{
@@ -94,15 +95,16 @@
   .guardian .etiq{margin-bottom:2px}
   .guardian .g-nom{font-weight:800;color:#fff;font-size:15px;margin:4px 0 8px}
   .guardian .g-sub{font-size:13px;color:var(--muted);margin:0}
+  .guardian .mapa{font-size:12px}
   .g-aviso{font-size:14px;color:var(--ink);margin:12px 0 0;line-height:1.45}
-  @media (max-width:560px){h1.titulo{font-size:32px}}
+  @media (max-width:560px){.hero img.posada{height:90px}.hero img.podemos{height:48px}h1.titulo{font-size:32px}}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-in">
-    <div class="marca">Posada <em>Podemos</em> 2026</div>
-    <div class="marca">Podemos <em>Progresar</em></div>
+    <img class="posada" src="logo-posada.png" alt="Posada Podemos 2026">
+    <img class="podemos" src="logo-podemos.png" alt="Podemos Progresar">
   </div>
 </header>
 
@@ -213,7 +215,9 @@ const PAX = {
   14: [["Adriana Sarahi Escalona Cruz","TOLUCA CENTRO"],["Aldo Daniel Alvarez Jiménez","TOLUCA CENTRO"],["Aldo Yael González Castillo","TOLUCA CENTRO"],["Alexis Arellano Escandon","TOLUCA CENTRO"],["Alexis jair Quintero González","TOLUCA CENTRO"],["Alma Rico Nute","TOLUCA CENTRO"],["Ana Laura Solis Díaz","TOLUCA CENTRO"],["Angelica Robles Lara","TOLUCA CENTRO"],["Annie Xochitl García Velazco","TOLUCA CENTRO"],["antonino salazar Velázquez","TOLUCA CENTRO"],["Ariana Rodriguez Cuadros","TOLUCA CENTRO"],["Beatriz Santiz Flores","TOLUCA CENTRO"],["Brandon Michael Vega González","TOLUCA CENTRO"],["Brenda p Mendoza Sanchez","TOLUCA CENTRO"],["CHRISTIAN CUERO ANDREW","TOLUCA CENTRO"],["Cuauhtémoc Borboa Rivera","TOLUCA CENTRO"],["Daniel Alfredo De león Hernández","TOLUCA CENTRO"],["Daniel Horacio Guadarrama Davila","TOLUCA CENTRO"],["Diana Margarita Matias Cienega","TOLUCA CENTRO"],["Dora Luz Moreno Saldaña","TOLUCA CENTRO"],["Eduardo Lopez Cruz","TOLUCA CENTRO"],["Elizabeth FLORES Becerril","TOLUCA CENTRO"],["Emmanuel Alejandro Nava Uribe","TOLUCA CENTRO"],["Hugo enrique Rojas Nolasco","TOLUCA CENTRO"],["Ivonne Martínez Ayala","TOLUCA CENTRO"],["Jesús Santiago Soto Trujillo","TOLUCA CENTRO"],["Jocelin Guadarrama Ceballos","TOLUCA CENTRO"],["Jose Antonio Alvarez Sanchez","TOLUCA CENTRO"],["JUAN CARLOS MONTALVO MARTINEZ","TOLUCA CENTRO"],["Laura Berenice Santillan Vega","TOLUCA CENTRO"],["Lizbeth Alcántara Díaz","TOLUCA CENTRO"],["Maricela Lopez Peña","TOLUCA CENTRO"],["Mauricio Erick Sánchez Gómez","TOLUCA CENTRO"],["MAXIMINA MARTINEZ SANCHEZ","TOLUCA CENTRO"],["Miguel Alberto Arriaga Palma","TOLUCA CENTRO"],["Norma Angelica Mejia Vallejo","TOLUCA CENTRO"],["RAFAEL JOEL VILLEGAS ESCOTO","TOLUCA CENTRO"],["Rafael Mendez Andrade","TOLUCA CENTRO"],["Raúl Carlos MORENO Medina","TOLUCA CENTRO"],["Rogelio Garduño Castillo","TOLUCA CENTRO"],["Rosa Rojas López","TOLUCA CENTRO"],["ROSELY GARCIA SILES","TOLUCA CENTRO"],["Sendy Guadalupe Salinas Muciño","TOLUCA CENTRO"],["Sonia Lucía López","TOLUCA CENTRO"],["Valeria Sanchez Mondragón","TOLUCA CENTRO"],["YESENIA RUBI GONZALEZ GARCIA","TOLUCA CENTRO"]]
 };
 
-// Responsables de autobús (antes guardianes de ruta)
+const pad = n => String(n).padStart(2, "0");
+
+// Responsables de autobús
 const GUARDIANES = {
   1:  {nombre:"Erika Medina Ballesteros", cel:"5611923136"},
   2:  {nombre:"Cristina Santos Contreras", cel:"5512254451"},
@@ -221,10 +225,10 @@ const GUARDIANES = {
   4:  {nombre:"Cesar Alejandro Ramirez Garcia", cel:"5637733691"},
   5:  {nombre:"Elizabeth Bautista Garcia", cel:"5616238156"},
   6:  {nombre:"Ivan Serrano Hernandez", cel:"7291755816"},
-  7:  {nombre:"Yazmin Moran Gutiérrez", cel:"5586148499"},
+  7:  {nombre:"Daniel Cruz Zuñiga", cel:"5659274815"},
   8:  {nombre:"Ana Laura Sanchez Martinez", cel:"5547921410"},
   9:  {nombre:"Rodolfo Diaz Valerio", cel:"5577866529"},
-  10: {nombre:"Guadalupe Espinola Gonzalez", cel:"5510087708"},
+  10: {nombre:"Guadalupe Espinola Gonzalez", cel:"5610087708"},
   11: {nombre:"Erika Segura Pineda", cel:"5538569687"},
   12: {nombre:"Diana Muñoz Resendiz", cel:"5572140056"},
   13: {nombre:"Ricardo Vazquez Estrada", cel:"5582440579"},
@@ -235,8 +239,6 @@ function guardianHTML(n){
   if (!g) return `<div class="guardian"><span class="etiq">Responsable de autobús</span><div class="g-nom">Por asignar</div><p class="g-sub">Te lo informaremos más adelante.</p></div>`;
   return `<div class="guardian"><span class="etiq">Responsable de autobús</span><div class="g-nom">${g.nombre}</div><p class="g-sub">Contacto: ${g.cel}</p></div>`;
 }
-
-const pad = n => String(n).padStart(2, "0");
 const horaDe = (r, i) => i === 0 ? r.salida : r.paradas[i].h;
 const grid = document.getElementById("grid");
 const sel = document.getElementById("sel");
